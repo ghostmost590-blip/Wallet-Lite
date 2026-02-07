@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallet Lite - Учебный проект</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Подключаем тот же шрифт и стили, что были в учебном проекте -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4 text-slate-800">
+
+  <div class="w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+
+    <!-- Шапка с Балансом -->
+    <header class="bg-indigo-600 text-white p-8 text-center">
+      <h2 class="text-indigo-200 text-sm font-medium uppercase tracking-wider mb-1">Мой Баланс</h2>
+      <div class="text-4xl font-bold mb-4" id="total-balance">0 ₽</div>
+
+      <div class="flex justify-center gap-8 text-sm">
+        <div>
+          <span class="block text-indigo-200 opacity-80">Доходы</span>
+          <span class="font-semibold text-emerald-300" id="total-income">+0 ₽</span>
+        </div>
+        <div class="h-10 w-[1px] bg-indigo-500"></div>
+        <div>
+          <span class="block text-indigo-200 opacity-80">Расходы</span>
+          <span class="font-semibold text-rose-300" id="total-expense">-0 ₽</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основная часть -->
+    <main class="p-6">
+
+      <!-- Форма добавления -->
+      <form id="transaction-form" class="mb-8 space-y-3">
+        <div class="grid grid-cols-3 gap-3">
+          <input type="text" id="input-text" placeholder="Название (напр. Такси)"
+            class="col-span-2 w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+
+          <input type="number" id="input-amount" placeholder="Сумма"
+            class="col-span-1 w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+        </div>
+
+        <div class="flex gap-2 mb-2">
+          <!-- Радио-кнопки стилизованные под табы -->
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="type" value="income" class="peer sr-only">
+            <div
+              class="text-center py-2 rounded-xl border border-slate-200 peer-checked:bg-emerald-100 peer-checked:text-emerald-700 peer-checked:border-emerald-200 transition-all text-slate-500 hover:bg-slate-50">
+              Доход 💰
+            </div>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="type" value="expense" class="peer sr-only" checked>
+            <div
+              class="text-center py-2 rounded-xl border border-slate-200 peer-checked:bg-rose-100 peer-checked:text-rose-700 peer-checked:border-rose-200 transition-all text-slate-500 hover:bg-slate-50">
+              Расход 💸
+            </div>
+          </label>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95">
+          Добавить операцию
+        </button>
+      </form>
+
+      <!-- Список операций -->
+      <h3 class="font-bold text-slate-700 mb-4 border-b pb-2 border-slate-100">История</h3>
+      <ul id="transaction-list" class="space-y-3 max-h-64 overflow-y-auto pr-2 custom-scrollbar">
+        <!-- СЮДА JS ДОЛЖЕН ВСТАВЛЯТЬ ЭЛЕМЕНТЫ -->
+        <!-- Пример верстки элемента (для ориентира): 
+                <li class="flex justify-between items-center bg-white p-3 rounded-xl border-l-4 border-rose-500 shadow-sm">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-slate-700">Кофе</span>
+                        <span class="text-xs text-slate-400">Расход</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-rose-500">- 250 ₽</span>
+                        <button class="text-slate-300 hover:text-rose-500 transition-colors">✕</button>
+                    </div>
+                </li>
+                -->
+        <li class="text-center text-slate-400 py-4 text-sm italic empty-message">
+          История операций пуста
+        </li>
+      </ul>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
